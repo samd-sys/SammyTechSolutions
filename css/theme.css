@@ -1,0 +1,147 @@
+
+/* ================================
+   SAMMYTECH GLOBAL THEME SYSTEM
+================================ */
+
+:root {
+  color-scheme: light;
+
+  --theme-bg: #ffffff;
+  --theme-surface: #f8fafc;
+  --theme-card: #ffffff;
+  --theme-text: #1e293b;
+  --theme-muted: #64748b;
+  --theme-border: #e2e8f0;
+  --theme-navbar: #19344b;
+  --theme-nav-text: #dbc415;
+  --theme-accent: #00AFEF;
+
+  --theme-transition: background-color 0.3s ease,
+                      color 0.3s ease,
+                      border-color 0.3s ease;
+}
+
+/* Dark Theme */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-bg: #0b1220;
+  --theme-surface: #111c2e;
+  --theme-card: #172337;
+  --theme-text: #e2e8f0;
+  --theme-muted: #a0aec0;
+  --theme-border: #263449;
+  --theme-navbar: #081327;
+  --theme-nav-text: #e2e8f0;
+  --theme-accent: #00AFEF;
+}
+
+/* Global */
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  transition: var(--theme-transition);
+}
+
+/* Navbar */
+.navbar {
+  background: var(--theme-navbar);
+  transition: var(--theme-transition);
+}
+
+.navbar .nav-links a {
+  color: var(--theme-nav-text);
+}
+
+/* Homepage Sections */
+.st-section {
+  background-color: var(--theme-bg);
+}
+
+.st-section--alt {
+  background-color: var(--theme-surface);
+}
+
+.st-heading h2,
+.st-about h2 {
+  color: var(--theme-text);
+}
+
+.st-heading p,
+.st-about p {
+  color: var(--theme-muted);
+}
+
+/* Cards */
+.st-card,
+.project-card,
+.service-card,
+.achievement-card {
+  background-color: var(--theme-card);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-text);
+}
+
+.st-card h3,
+.project-content h3 {
+  color: var(--theme-text);
+}
+
+.st-card p,
+.project-content p {
+  color: var(--theme-muted);
+}
+
+/* Tags */
+.tech-tag,
+.st-tags li {
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+/* About image container */
+.st-about-media {
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  font-size: 21px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(0,175,239,0.2);
+  border-color: var(--theme-accent);
+  transform: rotate(15deg);
+}
+
+/* Smooth theme transitions */
+body,
+.navbar,
+.st-section,
+.st-section--alt,
+.st-card,
+.project-card,
+.service-card,
+.achievement-card {
+  transition: var(--theme-transition);
+}
+
+/* Keep image-based hero sections intact */
+.home-hero,
+.portfolio-hero,
+.st-cta {
+  color: #ffffff;
+}
