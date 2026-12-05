@@ -1,37 +1,73 @@
 // ===============================
+// Mobile navigation
+// ===============================
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+if (menuToggle && navLinks) {
+  const closeMenu = () => {
+    navLinks.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+  };
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("active")) {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+}
+
+// ===============================
 // Slideshow
 // ===============================
-let slideIndex = 0;
-showSlides();
+const slides = Array.from(document.querySelectorAll(".slideshow .slide"));
+const dots = Array.from(document.querySelectorAll(".home-hero .dot"));
 
-function showSlides() {
-  let slides = document.getElementsByClassName("slide");
-  let dots = document.getElementsByClassName("dot");
+if (slides.length > 0) {
+  let slideIndex = slides.findIndex((slide) => slide.classList.contains("active"));
+  slideIndex = slideIndex < 0 ? 0 : slideIndex;
 
-  // Hide all slides
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-  }
+  const showSlide = (index) => {
+    slideIndex = index;
+    slides.forEach((slide, slideNumber) => {
+      slide.classList.toggle("active", slideNumber === slideIndex);
+    });
+    dots.forEach((dot, dotNumber) => {
+      dot.classList.toggle("active", dotNumber === slideIndex);
+    });
+  };
 
-  // Increment index
-  slideIndex++;
-  if (slideIndex > slides.length) {
-    slideIndex = 1;
-  }
+  showSlide(slideIndex);
 
-  // Remove active from all dots
-  for (let i = 0; i < dots.length; i++) {
-    dots[i].className = dots[i].className.replace(" active", "");
-  }
+  let slideshowTimer = setInterval(() => {
+    showSlide((slideIndex + 1) % slides.length);
+  }, 5000);
 
-  // Show current slide
-  if (slides.length > 0) {
-    slides[slideIndex - 1].style.display = "flex";
-    dots[slideIndex - 1].className += " active";
-  }
-
-  // Change every 4 seconds
-  setTimeout(showSlides, 4000);
+  dots.forEach((dot, index) => {
+    dot.addEventListener("click", () => {
+      showSlide(index);
+      clearInterval(slideshowTimer);
+      slideshowTimer = setInterval(() => {
+        showSlide((slideIndex + 1) % slides.length);
+      }, 5000);
+    });
+  });
 }
 
 // ===============================
