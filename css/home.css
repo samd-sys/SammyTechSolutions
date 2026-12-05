@@ -217,7 +217,7 @@
 }
 
 .btn:hover {
-  background: #23b69d;
+  background: #1db59c;
   color: #242323;
 }
 
@@ -229,7 +229,7 @@
 
 .btn-outline:hover {
   background: transparent;
-  color: #1B4965;
+  color: #22597c;
 }
 
 .st-about-media {
